@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { registerSchema, loginSchema } from "@/lib/validetions";
@@ -18,6 +19,7 @@ export async function signOut() {
   await auth.api.signOut({
     headers: await headers(),
   });
+  revalidatePath("/dashboard");
   redirect("/auth/signin");
 }
 export async function signIn(
@@ -62,6 +64,7 @@ export async function signIn(
       message: "An unexpected error occurred",
     };
   }
+  revalidatePath("/dashboard");
   redirect("/dashboard");
 }
 
@@ -114,5 +117,6 @@ export async function signUp(
       message: "An unexpected error occurred",
     };
   }
+  revalidatePath("/dashboard");
   redirect("/dashboard");
 }

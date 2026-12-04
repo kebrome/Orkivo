@@ -22,5 +22,5 @@ async function DashboardPageContent() {
     redirect("/auth/signin");
   }
   const dashboardData = await getDashboardData(session.user.id);
-  return <DashboardApp data={dashboardData} />;
+  return <DashboardApp key={session.user.id} data={dashboardData} />;
 }
