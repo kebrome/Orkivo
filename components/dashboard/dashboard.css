@@ -43,9 +43,9 @@
   font-size: 14px;
 }
 
-.dashboard-sidebar-close,
+.dashboard-icon-button.dashboard-sidebar-close,
 .dashboard-backdrop,
-.dashboard-menu-button {
+.dashboard-icon-button.dashboard-menu-button {
   display: none;
 }
 
@@ -99,6 +99,10 @@
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 570;
+}
+
+.dashboard-nav-link.is-active {
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .dashboard-nav-group > summary {
@@ -180,28 +184,18 @@
 }
 
 .dashboard-team-mark--blue {
-  background: #e8edf4;
-  color: #536b8a;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .dashboard-team-mark--sand {
-  background: #f2ebe5;
-  color: #886b54;
+  background: var(--warning-soft);
+  color: var(--warning);
 }
 
 .dashboard-team-mark--sage {
   background: var(--success-soft);
   color: var(--success);
-}
-
-:root[data-theme="dark"] .dashboard-team-mark--blue {
-  background: #293441;
-  color: #b6c8df;
-}
-
-:root[data-theme="dark"] .dashboard-team-mark--sand {
-  background: #3a302a;
-  color: #d7beaa;
 }
 
 .dashboard-create-link > svg,
@@ -553,7 +547,7 @@
 .dashboard-stat-card,
 .dashboard-panel {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
@@ -1075,7 +1069,7 @@
   gap: 5px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 9px;
   background: var(--surface);
   color: var(--foreground);
   cursor: pointer;
@@ -1146,7 +1140,7 @@
   width: min(100%, 510px);
   padding: 23px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -1262,7 +1256,7 @@
 .dashboard-form-field textarea:focus {
   border-color: var(--accent);
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .dashboard-form-grid {
@@ -1319,7 +1313,9 @@
     visibility: visible;
     pointer-events: auto;
     transform: translateX(0);
-    transition-delay: 0s;
+    transition:
+      transform 180ms ease,
+      visibility 0s;
   }
 
   .dashboard-backdrop.is-visible {
@@ -1331,8 +1327,8 @@
     background: rgb(18 22 29 / 35%);
   }
 
-  .dashboard-sidebar-close,
-  .dashboard-menu-button {
+  .dashboard-icon-button.dashboard-sidebar-close,
+  .dashboard-icon-button.dashboard-menu-button {
     display: grid;
   }
 
@@ -1509,7 +1505,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-sidebar,
   .dashboard-nav-link,
   .dashboard-subnav-link {
     transition: none;
@@ -1879,7 +1874,7 @@
   flex-direction: column;
   padding: 15px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--surface);
   transition:
     border-color 140ms ease,
@@ -1892,7 +1887,7 @@
   transform: translateY(-1px);
   border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
   background: color-mix(in srgb, var(--surface) 96%, var(--accent-soft));
-  box-shadow: 0 5px 14px rgb(22 30 48 / 6%);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .team-plan-card-top {
@@ -2743,7 +2738,7 @@
 .plan-task-select select:focus {
   border-color: var(--accent);
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .plan-task-list {

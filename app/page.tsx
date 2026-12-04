@@ -67,7 +67,7 @@ function WorkspacePreview() {
   return (
     <div
       className="workspace-preview"
-      aria-label="Team Planner workspace preview"
+      aria-label="Orkivo workspace preview"
     >
       <div className="preview-topbar">
         <div className="preview-traffic" aria-hidden="true">
@@ -82,7 +82,7 @@ function WorkspacePreview() {
         <div className="preview-sidebar">
           <div className="preview-sidebar-brand">
             <span className="preview-brand-icon" />
-            <span>Team Planner</span>
+            <span>Orkivo</span>
           </div>
           <div className="preview-nav-item preview-nav-active">
             <span className="preview-nav-glyph">▦</span> My plans
@@ -269,7 +269,7 @@ async function LandingPageContent() {
       <footer className="landing-footer">
         <BrandMark />
         <span>Thoughtful planning, done together.</span>
-        <span className="footer-copyright">© 2026 Team Planner</span>
+        <span className="footer-copyright">© 2026 Orkivo</span>
       </footer>
     </main>
   );

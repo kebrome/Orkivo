@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import BrandMark from "@/components/brand-mark";
 import { DashboardIcon } from "@/components/dashboard/dashboard-icon";
@@ -139,7 +140,9 @@ export default function DashboardSidebar({
             <DashboardIcon name="profile" />
             <span>Profile</span>
           </Link>
-          <div className="dashboard-sidebar-footnote">Thoughtful planning, together.</div>
+          <div className="dashboard-sidebar-footnote">
+            Thoughtful planning, together.
+          </div>
         </div>
       </aside>
     </>
@@ -163,8 +166,14 @@ function NavigationGroup({
   onAction?: () => void;
   children: React.ReactNode;
 }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
   return (
-    <details className="dashboard-nav-group" open={defaultOpen}>
+    <details
+      className="dashboard-nav-group"
+      open={isOpen}
+      onToggle={(event) => setIsOpen(event.currentTarget.open)}
+    >
       <summary>
         <DashboardIcon name={icon} />
         <span>{title}</span>

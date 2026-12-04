@@ -93,7 +93,6 @@ export default function DashboardHeader({
                 </span>
               </div>
               <Link href="/dashboard/profile">Profile</Link>
-              <a href="#settings">Settings</a>
               <form action={signOut}>
                 <button type="submit">Sign out</button>
               </form>

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Orkivo",
   description:
-    "Bring your personal plans and team projects into one organized workspace with Team Planner.",
+    "Bring your personal plans and team projects into one organized workspace with Orkivo.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

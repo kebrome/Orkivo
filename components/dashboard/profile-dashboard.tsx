@@ -109,7 +109,7 @@ function ProfileInformation({ profile }: { profile: ProfilePageData }) {
     <section className="dashboard-panel profile-section">
       <div className="profile-section-heading">
         <h2>Profile information</h2>
-        <p>Your name is shown to teammates across Team Planner.</p>
+        <p>Your name is shown to teammates across Orkivo.</p>
       </div>
       {isEditing ? (
         <form className="profile-form" onSubmit={handleSubmit}>
@@ -247,7 +247,7 @@ function AppearanceSettings() {
     <section className="dashboard-panel profile-section profile-appearance">
       <div className="profile-section-heading">
         <h2>Appearance</h2>
-        <p>Choose how Team Planner looks on this device.</p>
+        <p>Choose how Orkivo looks on this device.</p>
       </div>
       <div className="profile-theme-options" role="group" aria-label="Theme preference">
         {options.map((option) => (

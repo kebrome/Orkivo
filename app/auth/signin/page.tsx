@@ -14,7 +14,7 @@ export default function SignInPage() {
     <section className="auth-card" aria-labelledby="auth-heading">
       <div className="auth-card-heading">
         <span className="auth-kicker">WELCOME BACK</span>
-        <h1 id="auth-heading">Sign in to Team Planner</h1>
+        <h1 id="auth-heading">Sign in to Orkivo</h1>
         <p>Your plans are right where you left them.</p>
       </div>
 
