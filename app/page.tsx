@@ -1,4 +1,8 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 import BrandMark from "@/components/brand-mark";
 import ThemeToggle from "@/components/theme-toggle";
@@ -161,6 +165,36 @@ function WorkspacePreview() {
 }
 
 export default function Home() {
+  return (
+    <Suspense fallback={<LandingPageFallback />}>
+      <LandingPageContent />
+    </Suspense>
+  );
+}
+
+function LandingPageFallback() {
+  return (
+    <main className="landing-page" aria-busy="true">
+      <header className="site-header">
+        <div className="site-header-inner">
+          <BrandMark />
+        </div>
+      </header>
+      <section className="hero-section">
+        <div className="hero-copy">
+          <p role="status">Checking your session...</p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+async function LandingPageContent() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (session?.user.id) {
+    redirect("/dashboard");
+  }
+
   return (
     <main className="landing-page">
       <header className="site-header">

@@ -8,8 +8,8 @@ datasource db {
 }
 
 enum Role {
-  OWNER
-  CONTRIBUTOR
+  ADMIN
+  CONTRIBUTER
   VIEWER
 }
 
@@ -32,6 +32,7 @@ model User {
 
   teamMemberships TeamMembership[]
   plans           Plan[]
+  assignedTasks   Task[]           @relation("TaskAssignee")
 
   @@unique([email])
   @@index([id])
@@ -87,11 +88,11 @@ model Verification {
 }
 
 model Team {
-  id      String           @id @default(uuid())
-  name    String
-  bio     String
-  members TeamMembership[]
-  plans   Plan[]
+  id          String           @id @default(uuid())
+  name        String
+  description String
+  members     TeamMembership[]
+  plans       Plan[]
 }
 
 model TeamMembership {
@@ -99,24 +100,24 @@ model TeamMembership {
   teamId String
   userId String
   role   Role   @default(VIEWER)
-
-  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
-  team Team? @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team   Team?  @relation(fields: [teamId], references: [id], onDelete: Cascade)
 
   @@unique([teamId, userId])
 }
 
 model Plan {
-  id          String    @id @default(cuid())
+  id          String   @id @default(cuid())
   title       String
-  description String?
-  deadline    DateTime?
-  status      Status    @default(NOT_STARTED)
+  description String
+  deadline    DateTime
+  status      Status   @default(NOT_STARTED)
   task        Task[]
-  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  team        Team?     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team        Team?    @relation(fields: [teamId], references: [id], onDelete: Cascade)
   userId      String?
   teamId      String?
+  updatedAt   DateTime @updatedAt
 
   @@unique([userId, title])
   @@unique([teamId, title])
@@ -124,14 +125,17 @@ model Plan {
 }
 
 model Task {
-  id          String    @id @default(cuid())
-  title       String
-  description String?
-  deadline    DateTime?
-  completed   Boolean   @default(false)
-  plan        Plan      @relation(fields: [planId], references: [id], onDelete: Cascade)
-  planId      String
+  id           String    @id @default(cuid())
+  title        String
+  description  String?
+  deadline     DateTime?
+  completed    Boolean   @default(false)
+  plan         Plan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  planId       String
+  assignedTo   User?     @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  assignedToId String?
 
   @@unique([title, planId])
   @@index([planId])
+  @@index([assignedToId])
 }

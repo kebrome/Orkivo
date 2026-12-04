@@ -4,6 +4,8 @@ async function main() {
   const plan = await prisma.plan.create({
     data: {
       title: "Test Plan",
+      description: "A plan created by the demo script.",
+      deadline: new Date(),
       status: "DONE",
     },
   });

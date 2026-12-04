@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Team Planner — Plan together. Get things done.",
+  title: "Orkivo",
   description:
     "Bring your personal plans and team projects into one organized workspace with Team Planner.",
 };

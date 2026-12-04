@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { registerSchema, loginSchema } from "@/lib/validetions";
 import { isAPIError } from "better-auth/api";
+import { redirect } from "next/navigation";
 export type returnType = {
   status: "success" | "error";
   message?: string;
@@ -17,6 +18,7 @@ export async function signOut() {
   await auth.api.signOut({
     headers: await headers(),
   });
+  redirect("/auth/signin");
 }
 export async function signIn(
   _prev: returnType | null,
@@ -42,12 +44,9 @@ export async function signIn(
       body: {
         email: parsedData.data.email,
         password: parsedData.data.password,
+        callbackURL: "/dashboard",
       },
     });
-    return {
-      status: "success",
-      message: "login success",
-    };
   } catch (error) {
     if (isAPIError(error)) {
       return {
@@ -63,6 +62,7 @@ export async function signIn(
       message: "An unexpected error occurred",
     };
   }
+  redirect("/dashboard");
 }
 
 export async function signUp(
@@ -97,12 +97,9 @@ export async function signUp(
         email: parsedData.data.email,
         password: parsedData.data.password,
         name: parsedData.data.name,
+        callbackURL: "/dashboard",
       },
     });
-    return {
-      status: "success",
-      message: "signup success",
-    };
   } catch (error) {
     if (isAPIError(error)) {
       return {
@@ -112,9 +109,10 @@ export async function signUp(
         },
       };
     }
+    return {
+      status: "error",
+      message: "An unexpected error occurred",
+    };
   }
-  return {
-    status: "error",
-    message: "An unexpected error occurred",
-  };
+  redirect("/dashboard");
 }
