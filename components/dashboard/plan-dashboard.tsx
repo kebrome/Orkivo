@@ -18,6 +18,12 @@ import type {
   PlanTask,
 } from "@/lib/plan-dashboard-types";
 
+const planStatusOptions: { value: PlanDashboardStatus; label: string }[] = [
+  { value: "NOT_STARTED", label: "Not started" },
+  { value: "ONGOING", label: "In progress" },
+  { value: "DONE", label: "Completed" },
+];
+
 export default function PlanDashboard({
   data,
   dashboardData,
@@ -339,14 +345,16 @@ function PlanEditDialog({
     const title = formData.get("title");
     const description = formData.get("description");
     const deadline = formData.get("deadline");
+    const status = formData.get("status");
 
     if (
       typeof title !== "string" ||
       typeof description !== "string" ||
       typeof deadline !== "string" ||
-      title.trim().length === 0
+      title.trim().length === 0 ||
+      !isPlanDashboardStatus(status)
     ) {
-      setError("Enter a plan title and deadline.");
+      setError("Enter a plan title, deadline, and valid status.");
       return;
     }
 
@@ -358,6 +366,7 @@ function PlanEditDialog({
         title: title.trim(),
         description: description.trim(),
         deadline,
+        status,
       });
       if (result.success) {
         onSaved(title.trim());
@@ -435,6 +444,16 @@ function PlanEditDialog({
               required
             />
           </label>
+          <label className="dashboard-form-field">
+            <span>Plan status</span>
+            <select name="status" defaultValue={plan.status}>
+              {planStatusOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="dashboard-modal-actions">
             <button
               className="button button-secondary"
@@ -460,6 +479,15 @@ function PlanEditDialog({
         </form>
       </div>
     </div>
+  );
+}
+
+function isPlanDashboardStatus(
+  value: FormDataEntryValue | null,
+): value is PlanDashboardStatus {
+  return (
+    typeof value === "string" &&
+    planStatusOptions.some((option) => option.value === value)
   );
 }
 

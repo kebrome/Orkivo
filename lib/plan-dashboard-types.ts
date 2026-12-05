@@ -62,4 +62,5 @@ export interface UpdatePlanInput {
   title: string;
   description: string;
   deadline: string;
+  status: PlanDashboardStatus;
 }

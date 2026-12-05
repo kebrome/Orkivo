@@ -33,6 +33,7 @@ const updatePlanSchema = z.object({
   title: z.string().trim().min(1, "Enter a plan title.").max(100),
   description: z.string().trim().max(500),
   deadline: z.iso.date(),
+  status: z.enum(["NOT_STARTED", "ONGOING", "DONE"]),
 });
 
 const deleteTaskSchema = z.object({
@@ -214,6 +215,7 @@ export async function updatePlanAction(
         title: parsed.data.title,
         description: parsed.data.description,
         deadline: new Date(`${parsed.data.deadline}T00:00:00.000Z`),
+        status: parsed.data.status,
       },
     });
   } catch (error) {
