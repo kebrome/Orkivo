@@ -165,7 +165,7 @@
   height: 7px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #899bb1;
+  background: var(--muted);
 }
 
 .dashboard-nav-dot-plan {

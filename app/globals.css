@@ -2,18 +2,19 @@
 
 :root {
   color-scheme: light;
-  --background: #eeece6;
-  --surface: #f6f4ef;
-  --surface-muted: #e8e6df;
-  --foreground: #1a2437;
-  --secondary: #5d687b;
-  --muted: #758198;
-  --border: #e3e1db;
-  --border-strong: #d0cec6;
-  --accent: #385fd4;
-  --accent-hover: #2f51bd;
+  --background: #f3eee3;
+  --surface: #fbf8f1;
+  --surface-muted: #eee8dd;
+  --foreground: #111111;
+  --secondary: #514d46;
+  --muted: #746e64;
+  --border: #e5ded2;
+  --border-strong: #cfc2ae;
+  --accent: #cc5500;
+  --accent-hover: #aa4800;
+  --accent-glow: rgb(204 85 0 / 24%);
   --accent-contrast: #ffffff;
-  --accent-soft: #edf2ff;
+  --accent-soft: #f8e8dc;
   --success: #21805a;
   --success-soft: #e8f7ef;
   --warning: #946316;
@@ -22,30 +23,31 @@
   --danger-border: #f0d7dc;
   --danger-surface: #fff5f6;
   --focus-ring: color-mix(in srgb, var(--accent) 46%, transparent);
-  --input-bg: #efede7;
-  --preview-bg: #f2f0ea;
-  --preview-sidebar: #eae8e1;
-  --preview-line: #dedcd4;
-  --preview-subtle: #e8e6df;
-  --shadow: 0 24px 64px rgb(31 48 84 / 12%), 0 4px 14px rgb(31 48 84 / 5%);
-  --shadow-card: 0 2px 6px rgb(31 48 84 / 4%);
-  --shadow-card-hover: 0 8px 22px rgb(31 48 84 / 9%);
+  --input-bg: #f8f4eb;
+  --preview-bg: #f8f4eb;
+  --preview-sidebar: #eee8dd;
+  --preview-line: #e1d9cb;
+  --preview-subtle: #eee8dd;
+  --shadow: 0 24px 64px rgb(45 37 25 / 12%), 0 4px 14px rgb(45 37 25 / 5%);
+  --shadow-card: 0 2px 6px rgb(45 37 25 / 4%);
+  --shadow-card-hover: 0 8px 22px rgb(45 37 25 / 9%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #0b1220;
-  --surface: #111a2a;
-  --surface-muted: #182338;
-  --foreground: #e8edf7;
-  --secondary: #a6b1c5;
-  --muted: #8592aa;
-  --border: #243147;
-  --border-strong: #34435d;
-  --accent: #a9c1ff;
-  --accent-hover: #c0d0ff;
-  --accent-contrast: #172342;
-  --accent-soft: #1b2a46;
+  --background: #1e1e1c;
+  --surface: #272724;
+  --surface-muted: #30302c;
+  --foreground: #d8cbb3;
+  --secondary: #bdb19b;
+  --muted: #978d7b;
+  --border: #3c3a34;
+  --border-strong: #514c42;
+  --accent: #2f6bff;
+  --accent-hover: #2458d8;
+  --accent-glow: rgb(47 107 255 / 30%);
+  --accent-contrast: #ffffff;
+  --accent-soft: #263653;
   --success: #87d9ad;
   --success-soft: #173327;
   --warning: #f2c476;
@@ -53,11 +55,11 @@
   --danger: #ffa0a7;
   --danger-border: #51303a;
   --danger-surface: #2a1b25;
-  --input-bg: #0f1726;
-  --preview-bg: #101929;
-  --preview-sidebar: #0d1625;
-  --preview-line: #263248;
-  --preview-subtle: #1a2639;
+  --input-bg: #242421;
+  --preview-bg: #242421;
+  --preview-sidebar: #20201e;
+  --preview-line: #3c3a34;
+  --preview-subtle: #30302c;
   --shadow: 0 28px 72px rgb(0 0 0 / 42%), 0 5px 16px rgb(0 0 0 / 24%);
   --shadow-card: 0 2px 6px rgb(0 0 0 / 16%);
   --shadow-card-hover: 0 10px 24px rgb(0 0 0 / 28%);
@@ -351,12 +353,14 @@ input:focus-visible {
 }
 
 .button-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   color: var(--accent-contrast);
+  box-shadow: 0 5px 16px var(--accent-glow);
 }
 
 .button-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+  box-shadow: 0 8px 20px var(--accent-glow);
 }
 
 .button-primary svg {
@@ -608,7 +612,7 @@ input:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #899bb1;
+  background: var(--muted);
 }
 
 .preview-member-stack {
